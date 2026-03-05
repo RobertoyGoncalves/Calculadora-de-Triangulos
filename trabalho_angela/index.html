@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculadora de Triângulos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonte Google (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="header">
+      <h1>Calculadora de Triângulos</h1>
+      <p>Insira três medidas para verificar se elas formam um triângulo e visualizar sua forma.</p>
+    </header>
+
+    <main class="main-layout">
+      <!-- Coluna esquerda: inputs + resultado -->
+      <section class="left-column">
+        <!-- Seletor de modo -->
+        <div class="card">
+          <div class="tabs">
+            <button class="tab-button active" data-mode="sides">Lados</button>
+            <button class="tab-button" data-mode="points">Pontos</button>
+            <button class="tab-button" data-mode="angles">Ângulos</button>
+          </div>
+
+          <!-- Inputs dinâmicos -->
+          <div id="inputs-container">
+
+            <!-- Modo Lados -->
+            <div class="inputs-group" data-mode="sides">
+              <div class="field">
+                <label for="sideA">Lado A</label>
+                <input type="number" id="sideA" min="0" step="any" placeholder="Ex: 35" />
+              </div>
+              <div class="field">
+                <label for="sideB">Lado B</label>
+                <input type="number" id="sideB" min="0" step="any" placeholder="Ex: 30" />
+              </div>
+              <div class="field">
+                <label for="sideC">Lado C</label>
+                <input type="number" id="sideC" min="0" step="any" placeholder="Ex: 25" />
+              </div>
+            </div>
+
+            <!-- Modo Pontos -->
+            <div class="inputs-group hidden" data-mode="points">
+              <div class="field triple">
+                <label>Ponto A (x₁, y₁)</label>
+                <input type="number" id="ax" step="any" placeholder="x₁" />
+                <input type="number" id="ay" step="any" placeholder="y₁" />
+              </div>
+              <div class="field triple">
+                <label>Ponto B (x₂, y₂)</label>
+                <input type="number" id="bx" step="any" placeholder="x₂" />
+                <input type="number" id="by" step="any" placeholder="y₂" />
+              </div>
+              <div class="field triple">
+                <label>Ponto C (x₃, y₃)</label>
+                <input type="number" id="cx" step="any" placeholder="x₃" />
+                <input type="number" id="cy" step="any" placeholder="y₃" />
+              </div>
+            </div>
+
+            <!-- Modo Ângulos -->
+            <div class="inputs-group hidden" data-mode="angles">
+              <div class="field">
+                <label for="angleA">Ângulo A (°)</label>
+                <input type="number" id="angleA" min="0" max="180" step="any" placeholder="Ex: 60" />
+              </div>
+              <div class="field">
+                <label for="angleB">Ângulo B (°)</label>
+                <input type="number" id="angleB" min="0" max="180" step="any" placeholder="Ex: 60" />
+              </div>
+              <div class="field">
+                <label for="angleC">Ângulo C (°)</label>
+                <input type="number" id="angleC" min="0" max="180" step="any" placeholder="Ex: 60" />
+              </div>
+            </div>
+          </div>
+
+          <button id="calculateBtn" class="primary-button">
+            Calcular Triângulo
+          </button>
+
+          <p id="error-message" class="error-message hidden"></p>
+        </div>
+
+        <!-- Resultado -->
+        <section class="card result-card">
+          <h2>Resultado</h2>
+          <div id="result-summary"></div>
+
+          <div id="result-details" class="result-details hidden">
+            <p><strong>Tipo por lados:</strong> <span id="type-sides"></span></p>
+            <p><strong>Tipo por ângulos:</strong> <span id="type-angles"></span></p>
+
+            <h3>Lados</h3>
+            <ul>
+              <li>AB = <span id="side-ab"></span></li>
+              <li>BC = <span id="side-bc"></span></li>
+              <li>CA = <span id="side-ca"></span></li>
+            </ul>
+
+            <h3>Ângulos</h3>
+            <ul>
+              <li>Ângulo A = <span id="angle-a"></span>°</li>
+              <li>Ângulo B = <span id="angle-b"></span>°</li>
+              <li>Ângulo C = <span id="angle-c"></span>°</li>
+            </ul>
+
+            <h3>Outros dados</h3>
+            <ul>
+              <li>Perímetro = <span id="perimeter"></span></li>
+              <li>Área = <span id="area"></span></li>
+            </ul>
+          </div>
+        </section>
+      </section>
+
+      <!-- Coluna direita: visualização -->
+      <section class="card canvas-card">
+        <h2>Visualização</h2>
+        <canvas id="triangleCanvas" width="500" height="400"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
